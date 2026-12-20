@@ -1,0 +1,535 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>مفاجأة عيد ميلادك يا أنوجا 🎀</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Playfair+Display:ital,wght@0,600;1,600&display=swap');
+
+:root {
+  --bg1: #fff0f6;
+  --bg2: #fce7f3;
+  --bg3: #f3e8ff;
+  --pink-main: #ff5d9e;
+  --pink-dark: #d63384;
+  --pink-soft: #ffc2dc;
+  --cream: #fffaf7;
+  --text-dark: #4a1d36;
+  --text-muted: #8c5272;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: 'Cairo', sans-serif;
+  color: var(--text-dark);
+  background: 
+    radial-gradient(circle at 12% 18%, #ffd6e8 0%, transparent 40%),
+    radial-gradient(circle at 88% 82%, #e9d5ff 0%, transparent 40%),
+    linear-gradient(135deg, var(--bg1), var(--bg2) 50%, var(--bg3));
+  display: grid;
+  place-items: center;
+  padding: 20px;
+  overflow-x: hidden;
+  position: relative;
+}
+
+/* زينة متدلية من فوق */
+.garland {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  display: flex;
+  justify-content: space-around;
+  pointer-events: none;
+  z-index: 2;
+  padding: 0 10px;
+}
+
+.charm {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  animation: swing 3.5s ease-in-out infinite alternate;
+  transform-origin: top center;
+}
+.charm:nth-child(even) { animation-duration: 4.2s; animation-delay: -1s; }
+.charm:nth-child(3n) { animation-duration: 3s; animation-delay: -0.5s; }
+
+.string {
+  width: 2px;
+  background: linear-gradient(to bottom, #e5a3be, #ff7eb3);
+  border-radius: 2px;
+}
+.charm .icon {
+  font-size: 24px;
+  filter: drop-shadow(0 4px 6px rgba(214, 51, 132, 0.2));
+  margin-top: -4px;
+}
+@keyframes swing {
+  from { transform: rotate(-6deg); }
+  to { transform: rotate(6deg); }
+}
+
+/* خلفية الإيموجيز الطايرة */
+.bg-sparkle {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  overflow: hidden;
+}
+.float-item {
+  position: absolute;
+  bottom: -40px;
+  opacity: 0.6;
+  animation: floatUp linear infinite;
+}
+@keyframes floatUp {
+  0% { transform: translateY(0) rotate(0deg); opacity: 0; }
+  15% { opacity: 0.65; }
+  85% { opacity: 0.55; }
+  100% { transform: translateY(-110vh) rotate(360deg); opacity: 0; }
+}
+
+/* الكارت الرئيسي */
+.card {
+  width: min(100%, 410px);
+  background: var(--cream);
+  border-radius: 32px;
+  padding: 36px 26px 30px;
+  text-align: center;
+  position: relative;
+  z-index: 1;
+  box-shadow: 
+    0 24px 60px rgba(214, 51, 132, 0.16),
+    0 6px 18px rgba(0, 0, 0, 0.04);
+  border: 2px dashed #f9b8d4;
+  outline: 6px solid rgba(255, 255, 255, 0.75);
+  transition: all 0.5s ease;
+}
+
+/* شريط التزيين العلوي */
+.card-ribbon {
+  position: absolute;
+  top: -16px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: linear-gradient(90deg, #ff75ab, #ff99c8);
+  color: white;
+  padding: 6px 22px;
+  border-radius: 99px;
+  font-size: 13px;
+  font-weight: 800;
+  box-shadow: 0 6px 16px rgba(255, 93, 158, 0.35);
+  white-space: nowrap;
+}
+
+/* شاشة تسجيل الدخول */
+.login-screen {
+  display: block;
+}
+.date-badge {
+  font-family: 'Playfair Display', serif;
+  font-style: italic;
+  font-size: 22px;
+  color: var(--pink-dark);
+  letter-spacing: 2px;
+  margin-top: 8px;
+}
+
+.heart-frame-wrap {
+  margin: 14px auto 18px;
+  position: relative;
+  width: 136px;
+  height: 136px;
+  display: grid;
+  place-items: center;
+}
+.heart-glow {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 93, 158, 0.25), transparent 70%);
+  animation: pulseGlow 2.4s ease-in-out infinite;
+}
+.heart-locket {
+  width: 112px;
+  height: 112px;
+  background: linear-gradient(135deg, #ff85b3, #ff4d94);
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-size: 56px;
+  box-shadow: 0 12px 28px rgba(255, 77, 148, 0.35), inset 0 4px 10px rgba(255,255,255,0.5);
+  border: 4px solid #fff;
+  position: relative;
+  z-index: 1;
+  animation: bob 2.8s ease-in-out infinite;
+}
+.bow {
+  position: absolute;
+  top: -12px;
+  font-size: 32px;
+  z-index: 2;
+  filter: drop-shadow(0 3px 5px rgba(0,0,0,0.12));
+}
+
+@keyframes pulseGlow {
+  0%, 100% { transform: scale(0.95); opacity: 0.7; }
+  50% { transform: scale(1.18); opacity: 1; }
+}
+@keyframes bob {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-7px); }
+}
+
+.en-title {
+  font-family: 'Playfair Display', serif;
+  font-style: italic;
+  font-size: 27px;
+  color: var(--pink-dark);
+  margin: 4px 0 4px;
+}
+.login-sub {
+  font-size: 14.5px;
+  color: var(--text-muted);
+  margin: 0 0 22px;
+  font-weight: 600;
+}
+
+.input-group {
+  position: relative;
+  margin-bottom: 14px;
+}
+.input-group input {
+  width: 100%;
+  padding: 14px 18px;
+  border-radius: 99px;
+  border: 2px solid #f8c6dc;
+  background: #fff;
+  font-family: 'Cairo', sans-serif;
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--text-dark);
+  text-align: center;
+  outline: none;
+  transition: 0.25s;
+  box-shadow: inset 0 2px 6px rgba(214, 51, 132, 0.06);
+}
+.input-group input::placeholder {
+  color: #c99ab0;
+  font-weight: 600;
+}
+.input-group input:focus {
+  border-color: var(--pink-main);
+  box-shadow: 0 0 0 4px rgba(255, 93, 158, 0.16);
+}
+
+.btn-main {
+  width: 100%;
+  border: 0;
+  border-radius: 99px;
+  padding: 14px 24px;
+  font-family: 'Cairo', sans-serif;
+  font-size: 16.5px;
+  font-weight: 800;
+  color: #fff;
+  background: linear-gradient(100deg, #ff6fa7, #d63384);
+  box-shadow: 0 10px 24px rgba(214, 51, 132, 0.32);
+  cursor: pointer;
+  transition: 0.25s;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+.btn-main:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 14px 28px rgba(214, 51, 132, 0.4);
+}
+.btn-main:active {
+  transform: translateY(0);
+}
+
+.hint {
+  font-size: 12.5px;
+  color: #b57b98;
+  margin-top: 14px;
+}
+.error-msg {
+  color: #e11d48;
+  font-size: 13px;
+  font-weight: 700;
+  min-height: 20px;
+  margin: 6px 0 8px;
+}
+
+.shake {
+  animation: shake 0.4s ease;
+}
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  20% { transform: translateX(-8px); }
+  40% { transform: translateX(8px); }
+  60% { transform: translateX(-6px); }
+  80% { transform: translateX(6px); }
+}
+
+/* شاشة المفاجأة */
+.surprise-screen {
+  display: none;
+  animation: fadeZoom 0.65s ease both;
+}
+.surprise-screen.active {
+  display: block;
+}
+@keyframes fadeZoom {
+  from { opacity: 0; transform: scale(0.9) translateY(15px); }
+  to { opacity: 1; transform: scale(1) translateY(0); }
+}
+
+.surprise-screen h1 {
+  font-size: 26px;
+  font-weight: 900;
+  color: var(--pink-dark);
+  margin: 12px 0 6px;
+  line-height: 1.4;
+}
+.surprise-sub {
+  font-size: 14.5px;
+  color: var(--text-muted);
+  margin: 0 auto 16px;
+  line-height: 1.8;
+}
+
+.gift-area {
+  height: 155px;
+  display: grid;
+  place-items: center;
+  position: relative;
+}
+.gift {
+  font-size: 98px;
+  cursor: pointer;
+  user-select: none;
+  filter: drop-shadow(0 12px 18px rgba(214, 51, 132, 0.28));
+  animation: giftBob 2s ease-in-out infinite;
+  transition: transform 0.3s;
+}
+.gift:hover {
+  transform: scale(1.1) rotate(-4deg);
+}
+@keyframes giftBob {
+  50% { transform: translateY(-10px) rotate(-3deg); }
+}
+
+.message-box {
+  display: none;
+  margin-top: 20px;
+  padding: 20px 18px;
+  border-radius: 22px;
+  background: linear-gradient(145deg, #fff, #fff0f6);
+  border: 1.5px solid #f9b8d4;
+  box-shadow: 0 10px 25px rgba(214, 51, 132, 0.08);
+  animation: fadeZoom 0.6s ease both;
+  text-align: center;
+}
+.message-box.show {
+  display: block;
+}
+.message-box h2 {
+  color: var(--pink-dark);
+  margin: 0 0 10px;
+  font-size: 22px;
+}
+.message-box p {
+  font-size: 14.5px;
+  line-height: 1.95;
+  margin: 8px 0;
+  color: #5a2a44;
+  font-weight: 600;
+}
+.signature {
+  color: var(--pink-dark) !important;
+  font-weight: 900 !important;
+  font-size: 15.5px !important;
+  margin-top: 14px !important;
+  background: #ffe3ef;
+  display: inline-block;
+  padding: 6px 18px;
+  border-radius: 99px;
+}
+.footer-note {
+  font-size: 12px;
+  color: #b57b98;
+  margin-top: 18px;
+}
+
+.confetti {
+  position: fixed;
+  top: -15px;
+  width: 10px;
+  height: 14px;
+  border-radius: 3px;
+  z-index: 10;
+  animation: fall linear forwards;
+  pointer-events: none;
+}
+@keyframes fall {
+  to { transform: translateY(110vh) rotate(720deg); opacity: 0.9; }
+}
+</style>
+</head>
+<body>
+
+<!-- الزينة المتدلية من فوق بإيموجيز متوافقة 100% مع كل الأجهزة -->
+<div class="garland" aria-hidden="true">
+  <div class="charm"><div class="string" style="height:36px"></div><div class="icon">🎀</div></div>
+  <div class="charm"><div class="string" style="height:58px"></div><div class="icon">💖</div></div>
+  <div class="charm"><div class="string" style="height:28px"></div><div class="icon">✨</div></div>
+  <div class="charm"><div class="string" style="height:66px"></div><div class="icon">🧁</div></div>
+  <div class="charm"><div class="string" style="height:40px"></div><div class="icon">🌷</div></div>
+  <div class="charm"><div class="string" style="height:60px"></div><div class="icon">🦋</div></div>
+  <div class="charm"><div class="string" style="height:32px"></div><div class="icon">👑</div></div>
+</div>
+
+<!-- خلفية الإيموجيز الطايرة -->
+<div class="bg-sparkle" id="bgSparkle" aria-hidden="true"></div>
+
+<main class="card" id="card">
+  <div class="card-ribbon">✨ مفاجأة خاصة ليكي يا أنوجا 🎀</div>
+
+  <!-- 1. شاشة تسجيل الدخول -->
+  <section class="login-screen" id="loginScreen">
+    <div class="date-badge">• 20 / 12 •</div>
+
+    <div class="heart-frame-wrap">
+      <div class="heart-glow"></div>
+      <div class="bow">👑</div>
+      <div class="heart-locket">💖</div>
+    </div>
+
+    <div class="en-title">Happy Birthday</div>
+    <p class="login-sub">كل الكلام الحلو والضحك اللي مستنيكي جوه هنا 💗✨</p>
+
+    <form id="loginForm">
+      <div class="input-group">
+        <input
+          type="text"
+          id="passwordInput"
+          placeholder="اكتبي الباسورد (تاريخ يومك المميز)"
+          autocomplete="off"
+          dir="ltr"
+        >
+      </div>
+      <div class="error-msg" id="errorMsg"></div>
+      <button type="submit" class="btn-main">
+        <span>🔐</span>
+        <span>افتحي المفاجأة</span>
+      </button>
+    </form>
+
+    <p class="hint">تلميح صغير: تاريخ ميلادك باليوم/الشهر/السنة 🌷</p>
+  </section>
+
+  <!-- 2. شاشة المفاجأة بعد تسجيل الدخول -->
+  <section class="surprise-screen" id="surpriseScreen">
+    <h1>نورتي الدنيا<br>يا أختي! 💗👑</h1>
+    <p class="surprise-sub">النهارده مش يوم عادي أبداً… النهارده اليوم اللي الدنيا نورت فيه بوجودك 🌸✨</p>
+
+    <div class="gift-area">
+      <div class="gift" id="gift" title="دوسي هنا!">🎁</div>
+    </div>
+
+    <button class="btn-main" id="openBtn">افتحي هديتك 🎀</button>
+
+    <div class="message-box" id="messageBox">
+      <h2>كل سنة وإنتِ طيبة يا أنوجا! 🎂🥂</h2>
+      <p>يارب سنتك الجديدة تكون شبه قلبك الحلو، كلها فرحة وضحك وراحة بال وأيام بتبتسم لك دايماً.</p>
+      <p>أتمنالك تحققي كل حلم بتتمنيه، وإن كل حاجة حلوة في الدنيا تكون من نصيبك، وتفضلي دايماً منورة حياة كل اللي حواليكي. 🌷💖</p>
+      <p class="signature">عيد ميلاد سعيد يا أنوجا 👑💗</p>
+    </div>
+
+    <p class="footer-note">يا رب المفاجأة البسيطة دي تكون رسمت ضحكة حلوة على وشك 🤍</p>
+  </section>
+</main>
+
+<script>
+// إنشاء الإيموجيز الطايرة في الخلفية (مدعومة على كل الأجهزة)
+const bgSparkle = document.getElementById('bgSparkle');
+const floatIcons = ['💖', '🌸', '✨', '🦋', '🌷', '🎀', '👑', '💗'];
+for (let i = 0; i < 18; i++) {
+  const el = document.createElement('span');
+  el.className = 'float-item';
+  el.textContent = floatIcons[i % floatIcons.length];
+  el.style.left = Math.random() * 100 + 'vw';
+  el.style.fontSize = (14 + Math.random() * 16) + 'px';
+  el.style.animationDuration = (8 + Math.random() * 9) + 's';
+  el.style.animationDelay = (Math.random() * 6) + 's';
+  bgSparkle.appendChild(el);
+}
+
+// التحقق من الباسورد
+const CORRECT_PASS = '20/12/2010';
+const loginForm = document.getElementById('loginForm');
+const passwordInput = document.getElementById('passwordInput');
+const errorMsg = document.getElementById('errorMsg');
+const card = document.getElementById('card');
+const loginScreen = document.getElementById('loginScreen');
+const surpriseScreen = document.getElementById('surpriseScreen');
+
+loginForm.addEventListener('submit', function(e) {
+  e.preventDefault();
+  const val = passwordInput.value.trim();
+
+  if (val === CORRECT_PASS) {
+    errorMsg.textContent = '';
+    loginScreen.style.display = 'none';
+    surpriseScreen.classList.add('active');
+    launchConfetti(60);
+  } else {
+    errorMsg.textContent = 'الباسورد غلط! جربي تكتبيه بالشكل ده: 20/12/2010';
+    card.classList.remove('shake');
+    void card.offsetWidth; // reset animation
+    card.classList.add('shake');
+  }
+});
+
+// فتح الهدية
+const openBtn = document.getElementById('openBtn');
+const gift = document.getElementById('gift');
+const messageBox = document.getElementById('messageBox');
+
+function celebrate() {
+  messageBox.classList.add('show');
+  gift.textContent = '💝';
+  openBtn.innerHTML = '🎉 كل سنة وإنتِ طيبة وبالف خير يا صاحبي 🥂';
+  openBtn.disabled = true;
+  openBtn.style.opacity = '0.9';
+  launchConfetti(110);
+}
+
+function launchConfetti(count) {
+  const colors = ['#ff5d9e', '#ff99c8', '#ffd166', '#c084fc', '#a5f3fc', '#ffffff'];
+  for (let i = 0; i < count; i++) {
+    const p = document.createElement('i');
+    p.className = 'confetti';
+    p.style.left = Math.random() * 100 + 'vw';
+    p.style.background = colors[Math.floor(Math.random() * colors.length)];
+    p.style.animationDuration = (2.4 + Math.random() * 2.5) + 's';
+    p.style.animationDelay = (Math.random() * 0.7) + 's';
+    document.body.appendChild(p);
+    setTimeout(() => p.remove(), 5500);
+  }
+}
+
+openBtn.addEventListener('click', celebrate);
+gift.addEventListener('click', celebrate);
+</script>
+</body>
+</html>
